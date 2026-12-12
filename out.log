@@ -1,0 +1,27 @@
+DT proba: <bound method DecisionTreeClassifier.predict_proba of DecisionTreeClassifier(class_weight='balanced', max_depth=20, random_state=42)>
+RF proba: <bound method ForestClassifier.predict_proba of RandomForestClassifier(random_state=42)>
+SVM proba: None
+NLP proba: <bound method LogisticRegression.predict_proba of LogisticRegression(class_weight='balanced', l1_ratio=None, max_iter=2000,
+                   penalty='l2')>
+DT: [[1. 0.]]
+ERROR: X has 401660 features, but RandomForestClassifier is expecting 87 features as input.
+Traceback (most recent call last):
+  File "C:\demo\test_predict.py", line 22, in <module>
+    if hasattr(rf, "predict_proba"): f.write(f"RF: {rf.predict_proba(features)}\n")
+                                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\kunal\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\ensemble\_forest.py", line 945, in predict_proba
+    X = self._validate_X_predict(X)
+  File "C:\Users\kunal\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\ensemble\_forest.py", line 637, in _validate_X_predict
+    X = validate_data(
+        self,
+    ...<4 lines>...
+        ensure_all_finite=ensure_all_finite,
+    )
+  File "C:\Users\kunal\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\utils\validation.py", line 2923, in validate_data
+    _check_n_features(_estimator, X, reset=reset)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kunal\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sklearn\utils\validation.py", line 2787, in _check_n_features
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: X has 401660 features, but RandomForestClassifier is expecting 87 features as input.

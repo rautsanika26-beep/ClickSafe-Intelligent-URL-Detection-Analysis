@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Detection</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='css/style1.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 60px; /* FIX for fixed navbar */
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: rgba(11, 19, 22, 0.9);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 9999;
+        }
+
+        .logo {
+            color: #4fc3f7;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #4fc3f7;
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 35px;
+            right: 0;
+            background: #111;
+            list-style: none;
+            min-width: 180px;
+            border-radius: 6px;
+            padding: 8px 0;
+        }
+
+        .dropdown-menu li a {
+            padding: 8px 16px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #1a1a1a;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            animation: slideDown 1s ease;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        header i {
+            color: #00e5ff;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* ===== CONTENT ===== */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            animation: fadeUp 1s ease;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        section:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        section h2 {
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        section h2 i {
+            margin-right: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        ul li {
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            font-size: 14px;
+            animation: fadeIn 2s ease;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Click Safe</div>
+ <ul class="nav-links">
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="{{ url_for('about') }}">About</a></li>
+    <li><a href="{{ url_for('scan') }}">Scan URL</a></li>
+
+    <li class="dropdown">
+        <a href="#" onclick="toggleDropdown(event)">Resources ▾</a>
+
+        <ul class="dropdown-menu" id="resourcesMenu">
+            <li><a href="{{ url_for('resources') }}">All Resources</a></li>
+            <li><a href="{{ url_for('detection') }}">Phishing Detection</a></li>
+            <li><a href="{{ url_for('reports') }}">Detection Reports</a></li>
+            <li><a href="{{ url_for('scan') }}">URL Safety Checker</a></li>
+        </ul>
+    </li>
+</ul>
+
+</li>
+
+    </ul>
+</nav>
+
+<!-- HEADER -->
+<header>
+    <h1><i class="fa-solid fa-shield-halved"></i> Phishing Detection System</h1>
+    <p>Protect Yourself from Fake Links & Online Fraud</p>
+</header>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <section>
+        <h2><i class="fa-solid fa-circle-info"></i> What is Phishing Detection?</h2>
+        <p>
+            Phishing detection is the process of identifying and blocking fraudulent attempts to
+            steal sensitive information like
+            <span class="highlight">usernames, passwords, and credit card details</span>
+            by pretending to be a trusted source.
+        </p>
+    </section>
+
+    <section>
+        <h2><i class="fa-solid fa-gears"></i> How to Use Phishing Detection</h2>
+        <ul>
+            <li><i class="fa-solid fa-envelope-circle-check"></i>
+                <span class="highlight"> Email Filters:</span> Automatically scan emails for fake links.
+            </li>
+            <li><i class="fa-solid fa-globe"></i>
+                <span class="highlight"> Browser Protection:</span> Warns before opening malicious sites.
+            </li>
+            <li><i class="fa-solid fa-lock"></i>
+                <span class="highlight"> MFA:</span> Extra security even if password is stolen.
+            </li>
+            <li><i class="fa-solid fa-robot"></i>
+                <span class="highlight"> AI Detection:</span> Finds phishing using behavior & language.
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><i class="fa-solid fa-shield-heart"></i> Why is Phishing Detection Important?</h2>
+        <ul>
+            <li><i class="fa-solid fa-database"></i>
+                <span class="highlight"> Data Protection</span>
+            </li>
+            <li><i class="fa-solid fa-credit-card"></i>
+                <span class="highlight"> Financial Security</span>
+            </li>
+            <li><i class="fa-solid fa-id-card"></i>
+                <span class="highlight"> Identity Theft Prevention</span>
+            </li>
+            <li><i class="fa-solid fa-handshake"></i>
+                <span class="highlight"> User Trust</span>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> Phishing Red Flags</h2>
+        <ul>
+            <li><i class="fa-solid fa-clock"></i>
+                <span class="highlight"> Urgent threats</span>
+            </li>
+            <li><i class="fa-solid fa-link"></i>
+                <span class="highlight"> Fake URLs</span>
+            </li>
+            <li><i class="fa-solid fa-user-xmark"></i>
+                <span class="highlight"> Generic greetings</span>
+            </li>
+            <li><i class="fa-solid fa-file-circle-xmark"></i>
+                <span class="highlight"> Suspicious files</span>
+            </li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Phishing Detection Project | Stay Alert • Stay Safe
+</footer>
+
+<script>
+function toggleDropdown(e) {
+    e.preventDefault();
+    document.getElementById("resourcesMenu").classList.toggle("show");
+}
+
+window.onclick = function (event) {
+    if (!event.target.closest(".dropdown")) {
+        let menu = document.getElementById("resourcesMenu");
+        if (menu) menu.classList.remove("show");
+    }
+};
+</script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
